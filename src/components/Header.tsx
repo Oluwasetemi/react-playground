@@ -9,7 +9,7 @@ import Download from '../icons/Download'
 import GitHub from '../icons/GitHub'
 import Reload from '../icons/Reload'
 
-export const REPO_URL = 'https://github.com/facebook/react'
+export const REPO_URL = 'https://github.com/Oluwasetemi/react-playground'
 
 export default function Header({
   store,
