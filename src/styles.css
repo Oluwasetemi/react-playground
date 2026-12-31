@@ -1,0 +1,555 @@
+:root {
+    --nav-height: 50px;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-size: 13px;
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.dark {
+    color-scheme: dark;
+}
+.app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+nav {
+    height: var(--nav-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1em;
+    background: #fff;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.33);
+}
+.dark nav,
+.app.dark nav {
+    background: #1a1a1a;
+    color: #ddd;
+    border-bottom: 1px solid #383838;
+    box-shadow: none;
+}
+nav h1 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+}
+nav h1 img {
+    height: 24px;
+    margin-right: 10px;
+}
+@media (max-width: 560px) {
+    nav h1 span {
+        font-size: 0.9em;
+    }
+}
+@media (max-width: 520px) {
+    nav h1 span {
+        display: none;
+    }
+}
+.links {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+.links button {
+    border: none;
+    background: #eee;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+.links button,
+.links .github {
+    color: #666;
+    display: inline-flex;
+    align-items: center;
+}
+.links button:hover,
+.links .github:hover {
+    color: #333;
+}
+.links .github {
+    padding: 1px 6px;
+}
+.toggle-dark .dark,
+.dark .toggle-dark .light,
+.app.dark .toggle-dark .light {
+    display: none;
+}
+.dark .toggle-dark .dark,
+.app.dark .toggle-dark .dark {
+    display: inline-flex;
+}
+.toggle-dark .light {
+    display: inline-flex;
+}
+.versions-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.versions-item .version-copy {
+    display: none;
+    background: none;
+    padding: 2px 4px;
+}
+.versions-item:hover .version-copy {
+    display: inline-flex;
+}
+.dark .links button,
+.app.dark .links button {
+    background: #333;
+    color: #ddd;
+}
+.links .active-version,
+.dark .links .active-version,
+.app.dark .links .active-version,
+.links .versions .version-option,
+.dark .links .versions .version-option,
+.app.dark .links .versions .version-option,
+.links .versions-item .version-copy,
+.dark .links .versions-item .version-copy,
+.app.dark .links .versions-item .version-copy {
+    background: transparent;
+}
+.links .versions .active .version-option,
+.dark .links .versions .active .version-option,
+.app.dark .links .versions .active .version-option {
+    color: #3ca877;
+}
+.toggle-prod span {
+    background: #3ca877;
+    color: #fff;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+.toggle-prod.prod span {
+    background: #904cbc;
+}
+.toggle-ssr span {
+    background: #eee;
+    color: #666;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+.dark .toggle-ssr span,
+.app.dark .toggle-ssr span {
+    background: #333;
+    color: #ddd;
+}
+.toggle-ssr.enabled span {
+    background: #3ca877;
+    color: #fff;
+}
+.toggle-autosave span {
+    background: #eee;
+    color: #666;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+.dark .toggle-autosave span,
+.app.dark .toggle-autosave span {
+    background: #333;
+    color: #ddd;
+}
+.toggle-autosave.enabled span {
+    background: #3ca877;
+    color: #fff;
+}
+.version {
+    position: relative;
+}
+.active-version {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 4px 8px;
+}
+.active-version .number {
+    color: #3ca877;
+    margin-left: 4px;
+}
+.versions {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #ddd;
+    list-style: none;
+    padding: 8px;
+    margin: 8px 0;
+    width: 200px;
+    max-height: 50vh;
+    overflow: auto;
+    z-index: 10;
+}
+.dark .versions,
+.app.dark .versions {
+    background: #242424;
+    border-color: #383838;
+}
+.versions .version-option,
+.versions .versions-loading {
+    display: block;
+    padding: 4px 8px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    flex: 1;
+}
+.versions .version-option {
+    cursor: pointer;
+}
+.versions .active .version-option {
+    color: #3ca877;
+}
+.repl {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+.split-pane {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+}
+.split-pane.dragging {
+    cursor: ew-resize;
+}
+.split-pane.dragging .left,
+.split-pane.dragging .right {
+    pointer-events: none;
+}
+.split-pane.vertical {
+    flex-direction: column;
+}
+.split-pane.vertical.dragging {
+    cursor: ns-resize;
+}
+.pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+.split-pane > .pane {
+    position: relative;
+    height: 100%;
+}
+.split-pane.vertical > .pane {
+    width: 100% !important;
+}
+.pane > .pane {
+    flex: 1;
+}
+.editor-pane {
+    border-right: 1px solid #ddd;
+    height: 100%;
+}
+.split-pane.vertical .editor-pane {
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+}
+.dragger {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    right: -5px;
+    width: 10px;
+    cursor: ew-resize;
+    touch-action: none;
+}
+.split-pane.vertical .dragger {
+    top: auto;
+    bottom: -5px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 10px;
+    cursor: ns-resize;
+}
+.view-size {
+    position: absolute;
+    top: 40px;
+    left: 10px;
+    font-size: 12px;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    pointer-events: none;
+}
+.dark .editor-pane,
+.app.dark .editor-pane {
+    border-color: #383838;
+}
+.file-tabs,
+.output-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    overflow-x: auto;
+    border-bottom: 1px solid #eee;
+}
+.dark .file-tabs,
+.dark .output-tabs,
+.app.dark .file-tabs,
+.app.dark .output-tabs {
+    border-bottom-color: #383838;
+}
+.tab {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.tab-label {
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.tab.active {
+    background: #eee;
+}
+.dark .tab.active,
+.app.dark .tab.active {
+    background: #333;
+    color: #fff;
+}
+.tab .close {
+    border: none;
+    background: transparent;
+    padding: 0 2px;
+    margin-left: 6px;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.dirty-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b58900;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+.add-file input {
+    width: 90px;
+}
+.types-status {
+    font-size: 11px;
+    color: #999;
+    white-space: nowrap;
+    align-self: center;
+    margin-left: 4px;
+}
+.types-status.ready {
+    color: #3ca877;
+}
+.types-status.loading,
+.types-status.idle {
+    color: #b58900;
+}
+.types-status.error {
+    color: #c00;
+}
+.types-retry {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+.editor-wrap {
+    flex: 1;
+    min-height: 0;
+}
+.output-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+.preview-pane-slot {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+.preview-container {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.preview-iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #fff;
+}
+.preview-titlebar {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #999;
+    text-align: center;
+    padding: 2px 12px;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.dark .preview-titlebar,
+.app.dark .preview-titlebar {
+    border-color: #383838;
+    color: #777;
+}
+.preview-title-text {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+}
+.runtime-error {
+    background: #fee;
+    color: #c00;
+    padding: 6px 10px;
+    font-family: monospace;
+}
+.dark .runtime-error,
+.app.dark .runtime-error {
+    background: #3b1818;
+    color: #ff9c9c;
+}
+.console-panel {
+    border-top: 1px solid #ddd;
+    max-height: 160px;
+    display: flex;
+    flex-direction: column;
+    background: #fafafa;
+}
+.dark .console-panel,
+.app.dark .console-panel {
+    background: #1e1e1e;
+    border-color: #383838;
+}
+.console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: #999;
+}
+.console-header button {
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 4px;
+    padding: 1px 8px;
+    cursor: pointer;
+    font-size: 11px;
+}
+.dark .console-header button,
+.app.dark .console-header button {
+    background: #333;
+    border-color: #555;
+    color: #ddd;
+}
+.console-logs {
+    overflow: auto;
+    padding: 0 10px 8px;
+    font-family: monospace;
+    font-size: 12px;
+}
+.console-log {
+    padding: 1px 0;
+    border-bottom: 1px solid #f0f0f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.dark .console-log,
+.app.dark .console-log {
+    border-bottom-color: #2c2c2c;
+}
+.console-warn {
+    color: #b58900;
+}
+.console-error {
+    color: #c00;
+}
+.code-output {
+    flex: 1;
+    overflow: auto;
+    padding: 12px;
+    margin: 0;
+    font-size: 12px;
+}
+.code-output-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: auto;
+}
+.sourcemap-details {
+    border-top: 1px solid #ddd;
+    font-size: 12px;
+}
+.dark .sourcemap-details,
+.app.dark .sourcemap-details {
+    border-top-color: #383838;
+}
+.sourcemap-details summary {
+    cursor: pointer;
+    padding: 6px 12px;
+    color: #999;
+}
+.sourcemap-details .code-output {
+    max-height: 300px;
+    padding-top: 0;
+}
+.rename-input {
+    width: 110px;
+    font-size: 12px;
+}
+.errors {
+    max-height: 120px;
+    overflow: auto;
+    border-top: 1px solid #fcc;
+    background: #fff5f5;
+}
+.error {
+    color: #c00;
+    padding: 4px 10px;
+    font-family: monospace;
+}
+.dark .errors,
+.app.dark .errors {
+    border-top-color: #6b2b2b;
+    background: #2c1414;
+}
+.dark .error,
+.app.dark .error {
+    color: #ff9c9c;
+}

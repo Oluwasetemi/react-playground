@@ -1,0 +1,22 @@
+{
+  "name": "react-playground-export",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "__REACT_VERSION__",
+    "react-dom": "__REACT_VERSION__"
+  },
+  "devDependencies": {
+    "@types/react": "__REACT_VERSION__",
+    "@types/react-dom": "__REACT_VERSION__",
+    "@vitejs/plugin-react": "^6.1.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.1"
+  }
+}
